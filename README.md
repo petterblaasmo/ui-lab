@@ -17,7 +17,7 @@ import { HoldToDelete } from './hold-to-delete/HoldToDelete'
 <HoldToDelete onConfirm={() => remove(file)} />
 ```
 
-Each needs React 18 or later and nothing else. Colours, radius and easing are CSS custom properties at the top of its stylesheet. Each works with a keyboard, and keeps still with Reduce Motion on.
+Each needs React 18 or later and nothing else. Colours, radius and easing are CSS custom properties at the top of its stylesheet. Each works with a keyboard, and drops its shakes and pops with Reduce Motion on.
 
 ## Run the demo
 
