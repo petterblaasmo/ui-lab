@@ -1,0 +1,304 @@
+.ddz-wrap {
+  --ddz-surface: #141416;
+  --ddz-surface-over: #17171c;
+  --ddz-edge: rgb(255 255 255 / 0.14);
+  --ddz-accent: #8b9cff;
+  --ddz-danger: #ff6b70;
+  --ddz-text: #f4f4f5;
+  --ddz-muted: #8b8b94;
+  --ddz-radius: 16px;
+  --ddz-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  display: grid;
+  gap: 10px;
+  width: 100%;
+  max-width: 420px;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+.ddz {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 36px 24px 32px;
+  border: 0;
+  border-radius: var(--ddz-radius);
+  background: var(--ddz-surface);
+  color: var(--ddz-text);
+  font: inherit;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 200ms var(--ddz-ease);
+}
+
+.ddz:focus-visible {
+  outline: 2px solid var(--ddz-accent);
+  outline-offset: 3px;
+}
+
+/* The dashed edge is its own layer, so it can pull in without the zone
+   changing size. */
+.ddz-edge {
+  position: absolute;
+  inset: 0;
+  border: 1.5px dashed var(--ddz-edge);
+  border-radius: var(--ddz-radius);
+  pointer-events: none;
+  transition:
+    inset 260ms var(--ddz-ease),
+    border-color 200ms var(--ddz-ease),
+    border-radius 260ms var(--ddz-ease);
+}
+
+.ddz:hover .ddz-edge {
+  border-color: rgb(255 255 255 / 0.22);
+}
+
+.ddz-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 8px;
+  border-radius: 12px;
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.07);
+  color: var(--ddz-muted);
+  transition:
+    transform 260ms var(--ddz-ease),
+    color 200ms var(--ddz-ease),
+    background-color 200ms var(--ddz-ease);
+}
+
+.ddz-title {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.ddz-hint {
+  color: var(--ddz-muted);
+  font-size: 12.5px;
+}
+
+.ddz-browse {
+  color: var(--ddz-accent);
+}
+
+.ddz[data-state='over'] {
+  background: var(--ddz-surface-over);
+}
+
+.ddz[data-state='over'] .ddz-edge {
+  inset: 6px;
+  border-radius: calc(var(--ddz-radius) - 6px);
+  border-color: var(--ddz-accent);
+}
+
+.ddz[data-state='over'] .ddz-icon {
+  transform: translateY(-4px);
+  color: var(--ddz-accent);
+  background: rgb(139 156 255 / 0.12);
+}
+
+.ddz[data-state='rejected'] .ddz-edge {
+  border-color: rgb(255 107 112 / 0.6);
+}
+
+.ddz[data-state='rejected'] .ddz-icon {
+  color: var(--ddz-danger);
+  background: rgb(255 107 112 / 0.1);
+}
+
+.ddz[data-state='rejected'] .ddz-title {
+  color: var(--ddz-danger);
+}
+
+.ddz[data-refusal='a'] {
+  animation: ddz-shake-a 360ms var(--ddz-ease);
+}
+
+.ddz[data-refusal='b'] {
+  animation: ddz-shake-b 360ms var(--ddz-ease);
+}
+
+.ddz-input,
+.ddz-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.ddz-list {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A new row opens its own height, so the ones below slide down instead of
+   jumping. */
+.ddz-row {
+  display: grid;
+  grid-template-rows: 1fr;
+  animation: ddz-row-in 320ms var(--ddz-ease);
+}
+
+/* Clips the row as it opens; the padding is inside it, so it opens from nothing. */
+.ddz-row-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.ddz-row-inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  column-gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--ddz-surface);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.06);
+  overflow: hidden;
+}
+
+.ddz-ext {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.06);
+  color: var(--ddz-muted);
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.ddz-name {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ddz-text);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ddz-meta {
+  color: var(--ddz-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.ddz-status {
+  display: grid;
+  place-items: center;
+  width: 14px;
+  color: var(--ddz-accent);
+}
+
+.ddz-status svg {
+  animation: ddz-pop 360ms var(--ddz-ease);
+}
+
+.ddz-line {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ddz-accent);
+  transform-origin: left center;
+  transform: scaleX(var(--progress, 0));
+  transition:
+    transform 240ms var(--ddz-ease),
+    opacity 300ms var(--ddz-ease) 200ms;
+}
+
+.ddz-row[data-status='done'] .ddz-line {
+  opacity: 0;
+}
+
+.ddz-row[data-status='failed'] .ddz-line {
+  background: var(--ddz-danger);
+}
+
+.ddz-row[data-status='failed'] .ddz-meta {
+  color: var(--ddz-danger);
+}
+
+@keyframes ddz-row-in {
+  from {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+  to {
+    grid-template-rows: 1fr;
+    opacity: 1;
+  }
+}
+
+@keyframes ddz-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ddz-shake-a {
+  20% {
+    transform: translateX(-5px);
+  }
+  45% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes ddz-shake-b {
+  20% {
+    transform: translateX(-5px);
+  }
+  45% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ddz,
+  .ddz-edge,
+  .ddz-icon,
+  .ddz-line {
+    transition: none;
+  }
+  .ddz[data-refusal],
+  .ddz-row,
+  .ddz-status svg {
+    animation: none;
+  }
+}
