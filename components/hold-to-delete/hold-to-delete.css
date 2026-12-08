@@ -1,0 +1,189 @@
+.htd-wrap {
+  --htd-surface: #1b1b1e;
+  --htd-surface-hover: #222226;
+  --htd-border: rgb(255 255 255 / 0.08);
+  --htd-danger: #e5484d;
+  --htd-danger-text: #ff6b70;
+  --htd-on-danger: #fff;
+  --htd-radius: 10px;
+  --htd-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  position: relative;
+  display: inline-flex;
+}
+
+.htd {
+  position: relative;
+  display: inline-grid;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: var(--htd-radius);
+  background: var(--htd-surface);
+  box-shadow: inset 0 0 0 1px var(--htd-border);
+  color: var(--htd-danger-text);
+  font: 500 14px/1 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  letter-spacing: -0.005em;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 160ms var(--htd-ease),
+    background-color 160ms var(--htd-ease);
+}
+
+.htd:hover {
+  background: var(--htd-surface-hover);
+}
+
+.htd:focus-visible {
+  outline: 2px solid var(--htd-danger-text);
+  outline-offset: 2px;
+}
+
+.htd:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.htd[data-phase='holding'] {
+  transform: scale(0.97);
+}
+
+.htd-fill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--htd-danger);
+  transform-origin: left center;
+  transform: scaleX(var(--progress, 0));
+}
+
+/* Two copies of the label: the one over the fill is clipped to it, so the
+   text turns white exactly where the fill has reached. */
+.htd-label {
+  grid-area: 1 / 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  white-space: nowrap;
+}
+
+.htd-label-over {
+  color: var(--htd-on-danger);
+  clip-path: inset(0 calc((1 - var(--progress, 0)) * 100%) 0 0);
+}
+
+.htd-icon {
+  flex: none;
+}
+
+.htd[data-phase='done'] .htd-check {
+  animation: htd-pop 360ms var(--htd-ease);
+}
+
+.htd[data-hint='a'] {
+  animation: htd-shake-a 320ms var(--htd-ease);
+}
+
+.htd[data-hint='b'] {
+  animation: htd-shake-b 320ms var(--htd-ease);
+}
+
+.htd-hint {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 50%;
+  padding: 6px 9px;
+  border-radius: 7px;
+  background: #2a2a2f;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    0 8px 20px -8px rgb(0 0 0 / 0.6);
+  color: #e4e4e7;
+  font: 500 12px/1 system-ui, -apple-system, 'Segoe UI', sans-serif;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 4px);
+  transition:
+    opacity 160ms var(--htd-ease),
+    transform 160ms var(--htd-ease);
+}
+
+.htd-hint[data-shown] {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.htd-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes htd-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes htd-shake-a {
+  20% {
+    transform: translateX(-3px);
+  }
+  45% {
+    transform: translateX(3px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes htd-shake-b {
+  20% {
+    transform: translateX(-3px);
+  }
+  45% {
+    transform: translateX(3px);
+  }
+  70% {
+    transform: translateX(-2px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .htd,
+  .htd-hint {
+    transition: none;
+  }
+  .htd[data-phase='holding'] {
+    transform: none;
+  }
+  .htd[data-hint],
+  .htd[data-phase='done'] .htd-check {
+    animation: none;
+  }
+}
