@@ -95,10 +95,12 @@
   animation: htd-shake-b 320ms var(--htd-ease);
 }
 
+/* Beside the button rather than above it, so a list that clips its rows
+   doesn't cut it off. */
 .htd-hint {
   position: absolute;
-  bottom: calc(100% + 8px);
-  left: 50%;
+  top: 50%;
+  right: calc(100% + 8px);
   padding: 6px 9px;
   border-radius: 7px;
   background: #2a2a2f;
@@ -110,7 +112,7 @@
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transform: translate(-50%, 4px);
+  transform: translate(6px, -50%);
   transition:
     opacity 160ms var(--htd-ease),
     transform 160ms var(--htd-ease);
@@ -118,7 +120,7 @@
 
 .htd-hint[data-shown] {
   opacity: 1;
-  transform: translate(-50%, 0);
+  transform: translate(0, -50%);
 }
 
 .htd-sr {

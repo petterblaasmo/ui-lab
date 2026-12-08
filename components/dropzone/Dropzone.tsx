@@ -153,22 +153,24 @@ export function Dropzone({
         <ul className="ddz-list">
           {rows.map((row) => (
             <li key={row.id} className="ddz-row" data-status={row.status}>
-              <div className="ddz-row-inner">
-                <span className="ddz-ext" aria-hidden="true">
-                  {extension(row.name) || 'FILE'}
-                </span>
-                <span className="ddz-name">{row.name}</span>
-                <span className="ddz-meta">
-                  {row.status === 'uploading'
-                    ? `${formatSize(row.size * row.progress)} of ${formatSize(row.size)}`
-                    : row.status === 'failed'
-                      ? 'Upload failed'
-                      : formatSize(row.size)}
-                </span>
-                <span className="ddz-status" aria-hidden="true">
-                  {row.status === 'done' && <Check />}
-                </span>
-                <span className="ddz-line" style={{ '--progress': row.progress } as CSSProperties} />
+              <div className="ddz-row-clip">
+                <div className="ddz-row-inner">
+                  <span className="ddz-ext" aria-hidden="true">
+                    {extension(row.name) || 'FILE'}
+                  </span>
+                  <span className="ddz-name">{row.name}</span>
+                  <span className="ddz-meta">
+                    {row.status === 'uploading'
+                      ? `${formatSize(row.size * row.progress)} of ${formatSize(row.size)}`
+                      : row.status === 'failed'
+                        ? 'Upload failed'
+                        : formatSize(row.size)}
+                  </span>
+                  <span className="ddz-status" aria-hidden="true">
+                    {row.status === 'done' && <Check />}
+                  </span>
+                  <span className="ddz-line" style={{ '--progress': row.progress } as CSSProperties} />
+                </div>
               </div>
             </li>
           ))}

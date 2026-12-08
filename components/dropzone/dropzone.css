@@ -149,13 +149,18 @@
   animation: ddz-row-in 320ms var(--ddz-ease);
 }
 
+/* Clips the row as it opens; the padding is inside it, so it opens from nothing. */
+.ddz-row-clip {
+  min-height: 0;
+  overflow: hidden;
+}
+
 .ddz-row-inner {
   position: relative;
   display: grid;
   grid-template-columns: auto 1fr auto auto;
   align-items: center;
   column-gap: 10px;
-  min-height: 0;
   padding: 10px 12px;
   border-radius: 12px;
   background: var(--ddz-surface);

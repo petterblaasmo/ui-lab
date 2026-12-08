@@ -50,12 +50,14 @@ function FileList() {
       <ul>
         {files.map((file) => (
           <li key={file.name} className="file" data-gone={gone.includes(file.name) || undefined}>
-            <div className="file-inner">
-              <div>
-                <div className="file-name">{file.name}</div>
-                <div className="file-meta">{file.meta}</div>
+            <div className="file-clip">
+              <div className="file-inner">
+                <div>
+                  <div className="file-name">{file.name}</div>
+                  <div className="file-meta">{file.meta}</div>
+                </div>
+                <HoldToDelete resetAfter={null} onConfirm={() => setTimeout(() => setGone((list) => [...list, file.name]), 500)} />
               </div>
-              <HoldToDelete resetAfter={null} onConfirm={() => setTimeout(() => setGone((list) => [...list, file.name]), 500)} />
             </div>
           </li>
         ))}
