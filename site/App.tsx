@@ -1,6 +1,6 @@
-import { useState, type ReactNode } from 'react'
+import type { ReactNode } from 'react'
 import { Dropzone, type DropzoneUpload } from '../components/dropzone/Dropzone'
-import { HoldToDelete } from '../components/hold-to-delete/HoldToDelete'
+import { FileList } from './FileList'
 
 const code = 'https://github.com/petterblaasmo/ui-lab/tree/main/components'
 
@@ -34,38 +34,6 @@ function Section({ name, folder, note, children }: { name: string; folder: strin
       <div className="stage">{children}</div>
       <p className="note">{note}</p>
     </section>
-  )
-}
-
-const files = [
-  { name: 'brand-guidelines.pdf', meta: '4.2 MB · Ingrid' },
-  { name: 'q3-review.key', meta: '18.6 MB · Jonas' },
-  { name: 'onboarding-call.m4a', meta: '32.1 MB · Maja' },
-]
-
-function FileList() {
-  const [gone, setGone] = useState<string[]>([])
-  return (
-    <div className="files">
-      <ul>
-        {files.map((file) => (
-          <li key={file.name} className="file" data-gone={gone.includes(file.name) || undefined}>
-            <div className="file-clip">
-              <div className="file-inner">
-                <div>
-                  <div className="file-name">{file.name}</div>
-                  <div className="file-meta">{file.meta}</div>
-                </div>
-                <HoldToDelete resetAfter={null} onConfirm={() => setTimeout(() => setGone((list) => [...list, file.name]), 500)} />
-              </div>
-            </div>
-          </li>
-        ))}
-      </ul>
-      <button type="button" className="restore" data-shown={gone.length > 0 || undefined} onClick={() => setGone([])}>
-        Bring them back
-      </button>
-    </div>
   )
 }
 
