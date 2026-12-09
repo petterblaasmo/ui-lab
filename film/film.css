@@ -1,0 +1,80 @@
+/* The frame a film is recorded in: the component alone on quiet ground,
+   under a camera and a cursor. */
+
+html,
+body {
+  width: 1080px;
+  height: 1080px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.film-frame {
+  position: relative;
+  width: 1080px;
+  height: 1080px;
+  overflow: hidden;
+  background: radial-gradient(70% 60% at 50% 42%, #131316, #0b0b0d);
+}
+
+/* Everything the camera looks at, cursor included: one transform moves the shot. */
+.film-camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+.film-scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.film-root {
+  display: grid;
+  justify-items: center;
+  width: 440px;
+}
+
+.film-cursor,
+.film-carried {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+
+.film-cursor {
+  z-index: 2;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.4));
+}
+
+.film-cursor[data-shape='arrow'] .film-hand,
+.film-cursor[data-shape='hand'] .film-arrow {
+  display: none;
+}
+
+/* A file on its way in, as Finder shows one being dragged. */
+.film-carried {
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+  opacity: 0.86;
+  filter: drop-shadow(0 6px 14px rgb(0 0 0 / 0.45));
+}
+
+.film-carried[hidden] {
+  display: none;
+}
+
+.film-carried-name {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: #2f6fe0;
+  color: #fff;
+  font-size: 11px;
+  white-space: nowrap;
+}
