@@ -26,6 +26,24 @@ npm install
 npm run dev
 ```
 
+## Film one
+
+Each component has a film: a script for a cursor and a camera, played over the real component. Nothing is redrawn for it. The page runs on a clock of its own, so a recorder can take it one frame at a time and get the same clip every time.
+
+```sh
+npm run film
+```
+
+writes one self-contained HTML file per film to `films/`, with `films.json` listing them. A recorder opens a file, waits for `window.frame`, and calls `await window.frame(seconds)` before each picture, 60 times a second for `window.film.seconds`. To work on a film, run `npm run dev` and open `/film/?film=dropzone&play`.
+
+A film lives in `film/films/` and reads like stage directions:
+
+```tsx
+film.zoom(2.4, row, 1.1).move(button, 1.1).wait(0.5)
+film.hold(1.35).wait(0.35)
+film.wide(1)
+```
+
 ## License
 
 MIT

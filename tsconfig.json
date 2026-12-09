@@ -13,5 +13,5 @@
     "skipLibCheck": true,
     "types": ["vite/client"]
   },
-  "include": ["components", "site", "vite.config.ts"]
+  "include": ["components", "site", "film", "vite.config.ts"]
 }
